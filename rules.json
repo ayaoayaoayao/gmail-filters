@@ -1,0 +1,54 @@
+[
+  {
+    "id": "reading",
+    "senders": [
+      "oneusefulthing@substack.com",
+      "bytebytego@substack.com",
+      "simonw@substack.com",
+      "hamel_husain@parlance-labs.com",
+      "thedankoe@substack.com",
+      "contact@alphaxiv.org",
+      "rehaan@alphaxiv.org"
+    ],
+    "label": "1-优先阅读",
+    "archive": true
+  },
+  {
+    "id": "openai-news",
+    "senders": ["noreply@email.openai.com"],
+    "query": "subject:{\"OpenAI Dev News\" \"OpenAI Developer Newsletter\" \"API Dev Digest\" \"Introducing\" \"New\" \"Now in ChatGPT\" \"Now available\" \"What’s new\" \"Release notes\" \"Codex updates\" \"开发者通讯\" \"新功能\" \"最新功能\" \"即将整合\" \"新模型\" \"正式发布\" \"现已推出\" \"上线\" \"更新日志\"} -subject:{code verification security login \"sign in\" password subscription renewal invoice receipt billing payment account privacy \"your data\" 验证码 验证 登录 安全 密码 账号 账户 账单 收据 付款 扣款 续费 到期 订阅 隐私}",
+    "label": "2-AI官方更新",
+    "archive": true
+  },
+  {
+    "id": "claude-google",
+    "senders": [
+      "no-reply@email.claude.com",
+      "googleaistudio-noreply@google.com",
+      "google-gemini-noreply@google.com"
+    ],
+    "label": "2-AI官方更新",
+    "archive": true
+  },
+  {
+    "id": "tasks",
+    "senders": ["noreply@tm.openai.com"],
+    "subject": "Task Update",
+    "label": "3-自动任务通知",
+    "archive": true
+  },
+  {
+    "id": "github",
+    "senders": ["notifications@github.com"],
+    "query": "(cc:ci_activity@noreply.github.com OR (cc:subscribed@noreply.github.com subject:Release)) -cc:mention@noreply.github.com -cc:author@noreply.github.com",
+    "label": "3-自动任务通知",
+    "archive": false
+  },
+  {
+    "id": "community",
+    "senders": ["noreply@academy.dair.ai"],
+    "query": "(subject:\"top posts\" OR \"posted in\") -subject:(\"sign in\" OR \"signed in\" OR \"security\" OR \"password\")",
+    "category": "forums",
+    "archive": true
+  }
+]

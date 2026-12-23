@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:apps="http://schemas.google.com/apps/2006">
+  <title>Mail Filters</title>
+  <id>urn:gmail-filters:rules</id>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <author>
+    <name>gmail-filters</name>
+  </author>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:reading</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="oneusefulthing@substack.com OR bytebytego@substack.com OR simonw@substack.com OR hamel_husain@parlance-labs.com OR thedankoe@substack.com OR contact@alphaxiv.org OR rehaan@alphaxiv.org" />
+    <apps:property name="label" value="1-优先阅读" />
+    <apps:property name="shouldArchive" value="true" />
+  </entry>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:openai-news</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="noreply@email.openai.com" />
+    <apps:property name="hasTheWord" value="subject:{&quot;OpenAI Dev News&quot; &quot;OpenAI Developer Newsletter&quot; &quot;API Dev Digest&quot; &quot;Introducing&quot; &quot;New&quot; &quot;Now in ChatGPT&quot; &quot;Now available&quot; &quot;What’s new&quot; &quot;Release notes&quot; &quot;Codex updates&quot; &quot;开发者通讯&quot; &quot;新功能&quot; &quot;最新功能&quot; &quot;即将整合&quot; &quot;新模型&quot; &quot;正式发布&quot; &quot;现已推出&quot; &quot;上线&quot; &quot;更新日志&quot;} -subject:{code verification security login &quot;sign in&quot; password subscription renewal invoice receipt billing payment account privacy &quot;your data&quot; 验证码 验证 登录 安全 密码 账号 账户 账单 收据 付款 扣款 续费 到期 订阅 隐私}" />
+    <apps:property name="label" value="2-AI官方更新" />
+    <apps:property name="shouldArchive" value="true" />
+  </entry>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:claude-google</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="no-reply@email.claude.com OR googleaistudio-noreply@google.com OR google-gemini-noreply@google.com" />
+    <apps:property name="label" value="2-AI官方更新" />
+    <apps:property name="shouldArchive" value="true" />
+  </entry>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:tasks</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="noreply@tm.openai.com" />
+    <apps:property name="subject" value="Task Update" />
+    <apps:property name="label" value="3-自动任务通知" />
+    <apps:property name="shouldArchive" value="true" />
+  </entry>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:github</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="notifications@github.com" />
+    <apps:property name="hasTheWord" value="(cc:ci_activity@noreply.github.com OR (cc:subscribed@noreply.github.com subject:Release)) -cc:mention@noreply.github.com -cc:author@noreply.github.com" />
+    <apps:property name="label" value="3-自动任务通知" />
+  </entry>
+  <entry>
+    <category term="filter" />
+    <title>Mail Filter</title>
+    <id>urn:gmail-filters:community</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <content />
+    <apps:property name="from" value="noreply@academy.dair.ai" />
+    <apps:property name="hasTheWord" value="(subject:&quot;top posts&quot; OR &quot;posted in&quot;) -subject:(&quot;sign in&quot; OR &quot;signed in&quot; OR &quot;security&quot; OR &quot;password&quot;)" />
+    <apps:property name="smartLabelToApply" value="^smartlabel_group" />
+    <apps:property name="shouldArchive" value="true" />
+  </entry>
+</feed>
