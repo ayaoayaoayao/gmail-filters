@@ -13,6 +13,7 @@
     <updated>2026-12-23T00:00:00Z</updated>
     <content />
     <apps:property name="from" value="oneusefulthing@substack.com OR bytebytego@substack.com OR simonw@substack.com OR hamel_husain@parlance-labs.com OR thedankoe@substack.com OR contact@alphaxiv.org OR rehaan@alphaxiv.org" />
+    <apps:property name="hasTheWord" value="-subject:&quot;security alert&quot; -subject:&quot;security notice&quot; -subject:&quot;login alert&quot; -subject:&quot;new login&quot; -subject:&quot;new sign-in&quot; -subject:&quot;new sign in&quot; -subject:&quot;verification code&quot; -subject:&quot;password reset&quot; -subject:&quot;reset your password&quot; -subject:&quot;your account&quot; -subject:&quot;payment receipt&quot; -subject:&quot;payment failed&quot; -subject:&quot;your receipt&quot; -subject:&quot;your invoice&quot; -subject:&quot;billing alert&quot; -subject:&quot;安全提醒&quot; -subject:&quot;安全通知&quot; -subject:&quot;登录提醒&quot; -subject:&quot;异常登录&quot; -subject:&quot;验证码&quot; -subject:&quot;重置密码&quot; -subject:&quot;账号异常&quot; -subject:&quot;账户异常&quot; -subject:&quot;付款成功&quot; -subject:&quot;付款失败&quot; -subject:&quot;支付成功&quot; -subject:&quot;扣款通知&quot; -subject:&quot;账单通知&quot; -subject:&quot;续费提醒&quot;" />
     <apps:property name="label" value="1-优先阅读" />
     <apps:property name="shouldArchive" value="true" />
   </entry>
@@ -34,6 +35,7 @@
     <updated>2026-12-23T00:00:00Z</updated>
     <content />
     <apps:property name="from" value="no-reply@email.claude.com OR googleaistudio-noreply@google.com OR google-gemini-noreply@google.com" />
+    <apps:property name="hasTheWord" value="-subject:&quot;security alert&quot; -subject:&quot;security notice&quot; -subject:&quot;login alert&quot; -subject:&quot;new login&quot; -subject:&quot;new sign-in&quot; -subject:&quot;new sign in&quot; -subject:&quot;verification code&quot; -subject:&quot;password reset&quot; -subject:&quot;reset your password&quot; -subject:&quot;your account&quot; -subject:&quot;payment receipt&quot; -subject:&quot;payment failed&quot; -subject:&quot;your receipt&quot; -subject:&quot;your invoice&quot; -subject:&quot;billing alert&quot; -subject:&quot;安全提醒&quot; -subject:&quot;安全通知&quot; -subject:&quot;登录提醒&quot; -subject:&quot;异常登录&quot; -subject:&quot;验证码&quot; -subject:&quot;重置密码&quot; -subject:&quot;账号异常&quot; -subject:&quot;账户异常&quot; -subject:&quot;付款成功&quot; -subject:&quot;付款失败&quot; -subject:&quot;支付成功&quot; -subject:&quot;扣款通知&quot; -subject:&quot;账单通知&quot; -subject:&quot;续费提醒&quot;" />
     <apps:property name="label" value="2-AI官方更新" />
     <apps:property name="shouldArchive" value="true" />
   </entry>

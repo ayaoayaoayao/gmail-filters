@@ -10,6 +10,7 @@
       "contact@alphaxiv.org",
       "rehaan@alphaxiv.org"
     ],
+    "exclude_notices": true,
     "label": "1-优先阅读",
     "archive": true
   },
@@ -27,6 +28,7 @@
       "googleaistudio-noreply@google.com",
       "google-gemini-noreply@google.com"
     ],
+    "exclude_notices": true,
     "label": "2-AI官方更新",
     "archive": true
   },

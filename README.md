@@ -11,9 +11,9 @@
 
 | 来源 | 去向 | 标准版收件箱 |
 | --- | --- | --- |
-| One Useful Thing、ByteByteGo、Simon Willison、AI Evals、Dan Koe、alphaXiv | 1-优先阅读 | 跳过 |
+| One Useful Thing、ByteByteGo、Simon Willison、AI Evals、Dan Koe、alphaXiv，排除部分重要通知 | 1-优先阅读 | 跳过 |
 | OpenAI 开发者新闻、产品更新，按主题筛选 | 2-AI官方更新 | 跳过 |
-| Claude、Google AI Studio、Gemini 指定发件人 | 2-AI官方更新 | 跳过 |
+| Claude、Google AI Studio、Gemini 指定发件人，排除部分重要通知 | 2-AI官方更新 | 跳过 |
 | ChatGPT 的 Task Update 通知 | 3-自动任务通知 | 跳过 |
 | GitHub 的 CI 和部分版本发布通知，排除提及及作者通知 | 3-自动任务通知 | 保留 |
 | DAIR.AI 社区摘要与发帖提醒 | Gmail 内置「论坛」 | 跳过 |
@@ -38,7 +38,7 @@
 
 ## 取舍和边界
 
-- 按发件人匹配的规则也可能命中同地址发出的其他通知。尤其应先检查 AI 厂商和学习平台的实际来信，再决定是否自动归档。
+- 阅读和 Claude / Google 规则启用 `exclude_notices`，遇到「验证码」「payment receipt」等主题短语时，整条规则跳过，不打标签也不归档。短语表见 [filters.py](filters.py) 的 `NOTICE_PHRASES`，不可与自定义 `query` 同时启用。新措辞可能漏掉，讨论这些话题的资讯也可能留在收件箱。试用时请按发件人搜索，核对有无漏标，其他规则仍可能生效。
 - OpenAI 规则同时检查发件人和中英文主题，排除常见登录、账单和隐私字样。关键词会漏掉新标题，也可能误判。模板没有自动归档 Google 账号数据共享通知的规则。
 - 公开版保留 Gmail 的垃圾邮件检查。若个人版本曾启用「永不将其发送到垃圾邮件」，这里没有复制该例外。GitHub 规则不强制移回收件箱，其他过滤器仍可能影响该邮件。
 - XML 使用 Gmail 的 Atom 导入格式。仓库测试验证结构和输出一致性，不能替代真实邮箱中的导入验收。参阅 [Google 导入说明](https://support.google.com/mail/answer/6579?hl=zh-Hans) 和 [搜索运算符](https://support.google.com/mail/answer/7190?hl=zh-Hans)。
@@ -48,7 +48,7 @@
 在仓库根目录运行 `python3 eval_offline.py`（Python 3.10+，仅用标准库）。默认读取脚本旁的 `rules.json` 和 `eval_cases.json`，可用 `--rules` 和 `--cases` 指定其他文件。脚本不连接 Gmail，不修改规则或邮件。
 
 - `python3 -m unittest -v` 检查规则和两版 XML 的结构与一致性。
-- 离线筛查只模拟标准版是否归档，按发件人地址精确匹配、简单主题子串匹配，均忽略大小写。`PASS` / `FAIL` 表示模拟结果与预期相符 / 不符。发件人命中含 `query` 或复杂主题的规则时显示 `UNKNOWN`，不计分。
+- 离线筛查只模拟标准版是否归档。发件人按地址精确匹配，简单主题和通知短语按子串匹配，均忽略大小写。Gmail 分词和短语匹配可能不同。`PASS` / `FAIL` 表示模拟结果与预期相符 / 不符。发件人命中含 `query` 或复杂主题的规则时显示 `UNKNOWN`，不计分。
 - 运行完成后，若模拟把应留在收件箱的 `critical` 邮件归档，退出码为 `2`，否则为 `0`。案例集为空或 ID 重复等输入错误返回 `1`。虚构开发案例只用于发现风险，无法估计真实准确率。实际效果需按上方步骤在 Gmail 中核查。
 
 **Agent Change Review · Agent 改动验收（Experimental v0.1）** 先约定要改善什么、哪些行为不能退步，再用可复现的证据决定是否合并。Gmail Filters 提供第一轮离线演练。独立验收及跨项目复用尚待验证。[阅读方法与复现步骤](docs/agent-optimization-loop.md)

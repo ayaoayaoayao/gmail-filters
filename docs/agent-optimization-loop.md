@@ -31,8 +31,8 @@
 ### 1. 记录基准
 
 ```sh
+git switch -c experiment/archive-risk-demo aa5e7d9
 git rev-parse HEAD
-git switch -c experiment/archive-risk-demo
 python3 -m unittest -v
 python3 eval_offline.py
 echo "$?"
