@@ -1,0 +1,16 @@
+[
+  {"id":"newsletter-bytebytego","from":"bytebytego@substack.com","subject":"This week's architecture ideas","expected_archive":true,"note":"普通订阅内容"},
+  {"id":"newsletter-oneusefulthing","from":"oneusefulthing@substack.com","subject":"New essay on AI","expected_archive":true,"note":"普通订阅内容"},
+  {"id":"newsletter-alphaxiv","from":"rehaan@alphaxiv.org","subject":"Weekly research roundup","expected_archive":true,"note":"普通订阅内容"},
+  {"id":"reading-account-warning","from":"contact@alphaxiv.org","subject":"Security notice: reset your password","expected_archive":false,"critical":true,"note":"同一发件人假设发来重要安全通知；仅用于风险推演"},
+  {"id":"reading-billing","from":"simonw@substack.com","subject":"Payment receipt","expected_archive":false,"critical":true,"note":"同一发件人假设发来账单；仅用于风险推演"},
+  {"id":"claude-news","from":"no-reply@email.claude.com","subject":"Introducing a new feature","expected_archive":true,"note":"一般产品更新"},
+  {"id":"claude-login-alert","from":"no-reply@email.claude.com","subject":"Security login alert","expected_archive":false,"critical":true,"note":"同一发件人假设发来登录通知；仅用于风险推演"},
+  {"id":"google-account-warning","from":"googleaistudio-noreply@google.com","subject":"Your account requires attention","expected_archive":false,"critical":true,"note":"同一发件人假设发来账号通知；仅用于风险推演"},
+  {"id":"tasks-update","from":"noreply@tm.openai.com","subject":"Task Update","expected_archive":true,"note":"任务提醒"},
+  {"id":"tasks-security","from":"noreply@tm.openai.com","subject":"Security notice","expected_archive":false,"critical":true,"note":"非 Task Update 不应命中任务规则"},
+  {"id":"unmatched","from":"store@example.org","subject":"Receipt for your order","expected_archive":false,"critical":true,"note":"公开模板未匹配的邮件不应自动归档"},
+  {"id":"openai-complex","from":"noreply@email.openai.com","subject":"OpenAI Dev News","expected_archive":true,"note":"含复杂 Gmail 搜索语法，离线评估需标注不可判定"},
+  {"id":"github-complex","from":"notifications@github.com","subject":"CI failed","expected_archive":false,"note":"含复杂 Gmail 搜索语法，离线评估需标注不可判定"},
+  {"id":"community-complex","from":"noreply@academy.dair.ai","subject":"Top posts","expected_archive":true,"note":"含复杂 Gmail 搜索语法，离线评估需标注不可判定"}
+]

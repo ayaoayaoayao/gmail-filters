@@ -43,6 +43,14 @@
 - 公开版保留 Gmail 的垃圾邮件检查。若个人版本曾启用「永不将其发送到垃圾邮件」，这里没有复制该例外。GitHub 规则不强制移回收件箱，其他过滤器仍可能影响该邮件。
 - XML 使用 Gmail 的 Atom 导入格式。仓库测试验证结构和输出一致性，不能替代真实邮箱中的导入验收。参阅 [Google 导入说明](https://support.google.com/mail/answer/6579?hl=zh-Hans) 和 [搜索运算符](https://support.google.com/mail/answer/7190?hl=zh-Hans)。
 
+## 离线归档风险筛查
+
+在仓库根目录运行 `python3 eval_offline.py`（Python 3.10+，仅用标准库）。默认读取脚本旁的 `rules.json` 和 `eval_cases.json`，可用 `--rules` 和 `--cases` 指定其他文件。脚本不连接 Gmail，不修改规则或邮件。
+
+- `python3 -m unittest -v` 检查规则和两版 XML 的结构与一致性。
+- 离线筛查只模拟标准版是否归档，按发件人地址精确匹配、简单主题子串匹配，均忽略大小写。`PASS` / `FAIL` 表示模拟结果与预期相符 / 不符。发件人命中含 `query` 或复杂主题的规则时显示 `UNKNOWN`，不计分。
+- 运行完成后，若模拟把应留在收件箱的 `critical` 邮件归档，退出码为 `2`，否则为 `0`。虚构开发案例只用于发现风险，无法估计真实准确率。实际效果需按上方步骤在 Gmail 中核查。
+
 ## 自定义与迭代
 
 Python 3.10 或更高版本，仅使用标准库。普通用户直接下载 XML 即可。脚本只读写本地文件，预览不会连接 Gmail。
