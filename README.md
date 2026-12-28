@@ -51,7 +51,7 @@
 - 离线筛查只模拟标准版是否归档，按发件人地址精确匹配、简单主题子串匹配，均忽略大小写。`PASS` / `FAIL` 表示模拟结果与预期相符 / 不符。发件人命中含 `query` 或复杂主题的规则时显示 `UNKNOWN`，不计分。
 - 运行完成后，若模拟把应留在收件箱的 `critical` 邮件归档，退出码为 `2`，否则为 `0`。案例集为空或 ID 重复等输入错误返回 `1`。虚构开发案例只用于发现风险，无法估计真实准确率。实际效果需按上方步骤在 Gmail 中核查。
 
-**Agent Change Review · Agent 改动验收（Experimental v0.1）** 用可复现的证据，决定是否合并 Agent 的改动。Gmail Filters 提供第一轮演练，涵盖 Git 基准、候选对照和人工决策。独立验收及跨项目复用尚待验证。[阅读方法与复现步骤](docs/agent-optimization-loop.md)
+**Agent Change Review · Agent 改动验收（Experimental v0.1）** 先约定要改善什么、哪些行为不能退步，再用可复现的证据决定是否合并。Gmail Filters 提供第一轮离线演练。独立验收及跨项目复用尚待验证。[阅读方法与复现步骤](docs/agent-optimization-loop.md)
 
 ## 自定义与迭代
 
