@@ -44,16 +44,25 @@ def predict(rules, case):
 
 
 def evaluate(rules, cases):
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("expected a nonempty list of cases")
     if any(type(rule["archive"]) is not bool for rule in rules):
         raise ValueError("archive must be a boolean")
+    seen = set()
     rows = []
     for case in cases:
+        case_id = case.get("id") if isinstance(case, dict) else None
+        if not isinstance(case_id, str) or not case_id.strip():
+            raise ValueError("each case must have a nonblank string id")
+        if case_id in seen:
+            raise ValueError(f"duplicate case id: {case_id!r}")
+        seen.add(case_id)
         critical = case.get("critical", False)
         if type(case["expected_archive"]) is not bool or type(critical) is not bool:
-            raise ValueError(f"{case['id']}: expected_archive and critical must be booleans")
+            raise ValueError(f"{case_id}: expected_archive and critical must be booleans")
         predicted, reason = predict(rules, case)
         expected = "archive" if case["expected_archive"] else "inbox"
-        rows.append({"id": case["id"], "expected": expected, "predicted": predicted,
+        rows.append({"id": case_id, "expected": expected, "predicted": predicted,
                      "critical": critical, "reason": reason})
     return rows
 
@@ -63,9 +72,12 @@ def main():
     parser.add_argument("--rules", type=Path, default=ROOT / "rules.json")
     parser.add_argument("--cases", type=Path, default=ROOT / "eval_cases.json")
     args = parser.parse_args()
-    rules = json.loads(args.rules.read_text(encoding="utf-8"))
-    cases = json.loads(args.cases.read_text(encoding="utf-8"))
-    results = evaluate(rules, cases)
+    try:
+        rules = json.loads(args.rules.read_text(encoding="utf-8"))
+        cases = json.loads(args.cases.read_text(encoding="utf-8"))
+        results = evaluate(rules, cases)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"Eval input error: {error}\n")
     scored = [r for r in results if r["predicted"] != "unknown"]
     correct = sum(r["predicted"] == r["expected"] for r in scored)
     critical_missed = [
