@@ -1,4 +1,6 @@
-# Agent Optimization Loop · Experimental v0.1
+# Agent Change Review · Agent 改动验收
+
+**Experimental v0.1** · 用可复现的证据，决定是否合并 Agent 的改动。
 
 这是一个由人指挥 Agent 的手动实验流程。每轮从一个具体问题出发，先记录基准，再用 Git 保存候选、用评估比较结果，由人决定保留、回退或停止。Gmail Filters 是第一个实验场景。
 
