@@ -9,8 +9,14 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
 
-ROOT = Path(__file__).resolve().parent
+# Keep the CLI read-only and allow the sibling module under python -I.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    if sys.flags.isolated:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+from filters import ROOT, validate
 
 
 def simple_subject(value):
@@ -46,8 +52,7 @@ def predict(rules, case):
 def evaluate(rules, cases):
     if not isinstance(cases, list) or not cases:
         raise ValueError("expected a nonempty list of cases")
-    if any(type(rule["archive"]) is not bool for rule in rules):
-        raise ValueError("archive must be a boolean")
+    validate(rules)
     seen = set()
     rows = []
     for case in cases:
