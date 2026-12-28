@@ -9,7 +9,15 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 ATOM = "http://www.w3.org/2005/Atom"
 APPS = "http://schemas.google.com/apps/2006"
-FIELDS = {"id", "senders", "query", "subject", "archive", "label", "category"}
+FIELDS = {"id", "senders", "query", "subject", "exclude_notices", "archive", "label", "category"}
+# Keep literal phrases narrow: newsletters also discuss security and payments.
+NOTICE_PHRASES = (
+    "security alert", "security notice", "login alert", "new login", "new sign-in", "new sign in",
+    "verification code", "password reset", "reset your password", "your account",
+    "payment receipt", "payment failed", "your receipt", "your invoice", "billing alert",
+    "安全提醒", "安全通知", "登录提醒", "异常登录", "验证码", "重置密码", "账号异常",
+    "账户异常", "付款成功", "付款失败", "支付成功", "扣款通知", "账单通知", "续费提醒",
+)
 ADDRESS = re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ET.register_namespace("", ATOM)
 ET.register_namespace("apps", APPS)
@@ -22,7 +30,7 @@ def validate(rules):
     for i, rule in enumerate(rules, 1):
         if not isinstance(rule, dict) or set(rule) - FIELDS:
             raise ValueError(f"Rule {i}: invalid structure or unknown field")
-        for key in rule.keys() - {"senders", "archive"}:
+        for key in rule.keys() - {"senders", "archive", "exclude_notices"}:
             value = rule[key]
             if not isinstance(value, str) or not value.isprintable() or not value.strip():
                 raise ValueError(f"Rule {i}: invalid {key}")
@@ -39,6 +47,10 @@ def validate(rules):
             raise ValueError(f"{name}: duplicate sender")
         if type(rule.get("archive")) is not bool:
             raise ValueError(f"{name}: archive must be true or false")
+        if type(rule.get("exclude_notices", False)) is not bool:
+            raise ValueError(f"{name}: exclude_notices must be true or false")
+        if rule.get("exclude_notices") and "query" in rule:
+            raise ValueError(f"{name}: use either exclude_notices or query")
         if ("label" in rule) == ("category" in rule) or rule.get("category", "forums") != "forums":
             raise ValueError(f"{name}: specify a label or the forums category")
 
@@ -49,6 +61,8 @@ def conditions(rule):
         yield "subject", rule["subject"]
     if "query" in rule:
         yield "hasTheWord", rule["query"]
+    elif rule.get("exclude_notices"):
+        yield "hasTheWord", " ".join(f'-subject:"{phrase}"' for phrase in NOTICE_PHRASES)
 
 
 def search(rule):

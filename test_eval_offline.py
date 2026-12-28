@@ -5,11 +5,29 @@ import sys
 import tempfile
 import unittest
 
+from eval_offline import evaluate
+
 
 EVAL_SCRIPT = Path(__file__).with_name("eval_offline.py").resolve()
 
 
 class OfflineEvalTests(unittest.TestCase):
+    def test_notice_exclusion_is_local_to_one_rule(self):
+        sender = "news@example.org"
+        rule = dict(id="news", senders=[sender], archive=True, label="News")
+        guarded = dict(rule, id="guarded", exclude_notices=True)
+        case = {"id": "notice", "from": sender, "subject": "SECURITY ALERT", "expected_archive": False}
+        for rules, expected in [
+            ([guarded], "inbox"),
+            ([guarded, rule], "archive"),
+            ([guarded, dict(rule, query="has:attachment")], "unknown"),
+        ]:
+            self.assertEqual(evaluate(rules, [case])[0]["predicted"], expected)
+
+    def test_invalid_rules_cannot_be_scored(self):
+        with self.assertRaises(ValueError):
+            evaluate([], [{"id": "example", "from": "test@example.org", "expected_archive": False}])
+
     def test_invalid_case_sets_produce_no_score(self):
         case = {"id": "synthetic", "from": "sender@example.org", "expected_archive": False}
         inputs = [

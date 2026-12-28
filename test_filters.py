@@ -72,9 +72,20 @@ class FilterTests(unittest.TestCase):
         self.assertEqual(row["shouldArchive"], "true")
 
     def test_preview_escapes_and_round_trips(self):
-        row = dict(self.rules[0], query='subject:"C++ & AI"')
+        row = dict(id="reading", senders=["test@example.org"], archive=True,
+                   label="Reading", query='subject:"C++ & AI"')
         self.assertEqual(parse(render([row]))["reading"]["hasTheWord"], row["query"])
         self.assertIn(row["query"], search(row))
+
+    def test_notice_exclusions(self):
+        row = dict(self.rules[0], exclude_notices=True)
+        query = parse(render([row]))[row["id"]]["hasTheWord"]
+        self.assertIn('-subject:"security alert"', query)
+        self.assertIn('-subject:"验证码"', query)
+        self.assertIn(query, search(row))
+        for patch in [{"query": "has:attachment"}, {"exclude_notices": "false"}]:
+            with self.assertRaises(ValueError):
+                render([dict(row, **patch)])
 
     def test_trial_mode(self):
         data = render(self.rules, keep_inbox=True)
