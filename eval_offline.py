@@ -1,0 +1,93 @@
+"""Minimal, conservative, offline Gmail-filter *screening* evaluation.
+
+Important: this is NOT a Gmail query parser, and it cannot certify actual Gmail
+classification. Queries and complex subjects are marked UNKNOWN instead of guessed.
+No network/API access, no file writes, and no third-party dependencies.
+"""
+
+import argparse
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent
+
+
+def simple_subject(value):
+    """Only approximate plain words, never Gmail expressions."""
+    operators = {"AND", "OR", "NOT", "AROUND"}
+    return (re.fullmatch(r"\w+(?: \w+)*", value) is not None
+            and operators.isdisjoint(value.upper().split()))
+
+
+def predict(rules, case):
+    sender = case["from"].lower()
+    subject = case.get("subject", "").casefold()
+    found = []
+    maybe = []
+
+    for rule in rules:
+        if sender not in {address.lower() for address in rule["senders"]}:
+            continue
+        if "query" in rule or ("subject" in rule and not simple_subject(rule["subject"])):
+            maybe.append(rule["id"])
+        elif rule.get("subject", "").casefold() in subject:
+            found.append(rule)
+
+    # Keep overlapping complex candidates out of the scored set.
+    if maybe:
+        return "unknown", ",".join(maybe)
+    if not found:
+        return "inbox", "no matching supported rule"
+    action = "archive" if any(rule["archive"] for rule in found) else "inbox"
+    return action, ",".join(rule["id"] for rule in found)
+
+
+def evaluate(rules, cases):
+    if any(type(rule["archive"]) is not bool for rule in rules):
+        raise ValueError("archive must be a boolean")
+    rows = []
+    for case in cases:
+        critical = case.get("critical", False)
+        if type(case["expected_archive"]) is not bool or type(critical) is not bool:
+            raise ValueError(f"{case['id']}: expected_archive and critical must be booleans")
+        predicted, reason = predict(rules, case)
+        expected = "archive" if case["expected_archive"] else "inbox"
+        rows.append({"id": case["id"], "expected": expected, "predicted": predicted,
+                     "critical": critical, "reason": reason})
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rules", type=Path, default=ROOT / "rules.json")
+    parser.add_argument("--cases", type=Path, default=ROOT / "eval_cases.json")
+    args = parser.parse_args()
+    rules = json.loads(args.rules.read_text(encoding="utf-8"))
+    cases = json.loads(args.cases.read_text(encoding="utf-8"))
+    results = evaluate(rules, cases)
+    scored = [r for r in results if r["predicted"] != "unknown"]
+    correct = sum(r["predicted"] == r["expected"] for r in scored)
+    critical_missed = [
+        r["id"] for r in scored
+        if r["critical"] and r["expected"] == "inbox" and r["predicted"] == "archive"
+    ]
+    print("OFFLINE SCREENING ONLY — not verified Gmail performance")
+    print(f"Scorable: {len(scored)}/{len(results)} | PASS: {correct} | FAIL: {len(scored) - correct} "
+          f"| UNKNOWN: {len(results) - len(scored)}")
+    for r in results:
+        status = "PASS" if r["predicted"] == r["expected"] else "FAIL"
+        if r["predicted"] == "unknown":
+            status = "UNKNOWN"
+        print(f"{status:<8} {r['id']:<27} expected={r['expected']:<7} "
+              f"predicted={r['predicted']:<7} rule={r['reason']}")
+    if critical_missed:
+        print("WARNING: hypothetical important messages archived:", ", ".join(critical_missed))
+    if len(scored) < len(results):
+        print("UNKNOWN cases require Gmail-level checks and are excluded from scoring.")
+    # Nonzero means deliberately-defined protection gate failed.
+    return 2 if critical_missed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
