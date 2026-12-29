@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 ATOM = "http://www.w3.org/2005/Atom"
 APPS = "http://schemas.google.com/apps/2006"
-FIELDS = {"id", "senders", "query", "subject", "archive", "label", "category"}
+FIELDS = {"id", "senders", "query", "subject", "archive", "label", "category",
+          "never_spam"}
 ADDRESS = re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ET.register_namespace("", ATOM)
 ET.register_namespace("apps", APPS)
@@ -22,7 +23,7 @@ def validate(rules):
     for i, rule in enumerate(rules, 1):
         if not isinstance(rule, dict) or set(rule) - FIELDS:
             raise ValueError(f"Rule {i}: invalid structure or unknown field")
-        for key in rule.keys() - {"senders", "archive"}:
+        for key in rule.keys() - {"senders", "archive", "never_spam"}:
             value = rule[key]
             if not isinstance(value, str) or not value.isprintable() or not value.strip():
                 raise ValueError(f"Rule {i}: invalid {key}")
@@ -39,6 +40,8 @@ def validate(rules):
             raise ValueError(f"{name}: duplicate sender")
         if type(rule.get("archive")) is not bool:
             raise ValueError(f"{name}: archive must be true or false")
+        if "never_spam" in rule and type(rule["never_spam"]) is not bool:
+            raise ValueError(f"{name}: never_spam must be true or false")
         if ("label" in rule) == ("category" in rule) or rule.get("category", "forums") != "forums":
             raise ValueError(f"{name}: specify a label or the forums category")
 
@@ -83,6 +86,8 @@ def render(rules, keep_inbox=False):
             props["smartLabelToApply"] = "^smartlabel_group"
         if rule["archive"] and not keep_inbox:
             props["shouldArchive"] = "true"
+        if rule.get("never_spam"):
+            props["shouldNeverSpam"] = "true"
         for key, value in props.items():
             ET.SubElement(entry, f"{{{APPS}}}property", name=key, value=value)
     ET.indent(feed, space="  ")
