@@ -43,6 +43,7 @@
     <apps:property name="from" value="noreply@tm.openai.com" />
     <apps:property name="subject" value="Task Update" />
     <apps:property name="label" value="3-自动任务通知" />
+    <apps:property name="shouldNeverSpam" value="true" />
   </entry>
   <entry>
     <category term="filter" />

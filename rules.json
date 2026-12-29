@@ -35,7 +35,8 @@
     "senders": ["noreply@tm.openai.com"],
     "subject": "Task Update",
     "label": "3-自动任务通知",
-    "archive": true
+    "archive": true,
+    "never_spam": true
   },
   {
     "id": "github",

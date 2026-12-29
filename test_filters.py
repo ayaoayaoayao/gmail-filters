@@ -33,7 +33,8 @@ class FilterTests(unittest.TestCase):
     def test_action_allowlist(self):
         for row in self.filters.values():
             self.assertLessEqual(set(row), {"from", "subject", "hasTheWord",
-                                           "label", "shouldArchive", "smartLabelToApply"})
+                                           "label", "shouldArchive", "smartLabelToApply",
+                                           "shouldNeverSpam"})
             self.assertNotIn("noreply-accounts@google.com", row["from"])
             self.assertTrue(row["from"])
 
@@ -55,8 +56,24 @@ class FilterTests(unittest.TestCase):
     def test_tasks_are_scoped(self):
         self.assertEqual(self.filters["tasks"], {
             "from": "noreply@tm.openai.com", "subject": "Task Update",
-            "label": "3-自动任务通知", "shouldArchive": "true"
+            "label": "3-自动任务通知", "shouldArchive": "true", "shouldNeverSpam": "true"
         })
+        self.assertEqual({key for key, row in self.filters.items() if "shouldNeverSpam" in row},
+                         {"tasks"})
+
+    def test_never_spam_is_optional(self):
+        rule = next(rule for rule in self.rules if rule["id"] == "tasks")
+        expected = {key: value for key, value in self.filters["tasks"].items()
+                    if key != "shouldNeverSpam"}
+        self.assertEqual(parse(render([dict(rule, never_spam=False)]))["tasks"], expected)
+        rule = dict(rule)
+        del rule["never_spam"]
+        self.assertEqual(parse(render([rule]))["tasks"], expected)
+
+    def test_never_spam_requires_bool(self):
+        for value in ["true", 1, None]:
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "never_spam"):
+                render([dict(self.rules[0], never_spam=value)])
 
     def test_github_stays_in_inbox(self):
         row = self.filters["github"]
